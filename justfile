@@ -136,3 +136,9 @@ format:
 [doc("check source formatting without modifying files")]
 format-check:
   find source tests benchmarks -type f \( -name '*.h' -o -name '*.cpp' \) -print0 | xargs -0 clang-format --dry-run --Werror
+
+[doc("update the example retrace demo")]
+update_emscripten_examples DEMOPATH="../yup-demos/demos":
+  @just emscripten Release
+  mkdir -p "{{DEMOPATH}}/retrace"
+  cp -R build/emscripten/Release/* "{{DEMOPATH}}/retrace"

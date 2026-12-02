@@ -104,12 +104,14 @@ set (DEVELOPMENT_TEAM_ID "" CACHE STRING "Apple Developer Team ID")
 # PROJECT DECLARATION
 # =============================================================================
 
-set (_retrace_project_languages C CXX)
-if (CMAKE_HOST_APPLE)
-  list (APPEND _retrace_project_languages OBJC OBJCXX)
-endif()
+project (${PROJECT_NAME} VERSION ${TARGET_VERSION} LANGUAGES C CXX)
 
-project (${PROJECT_NAME} VERSION ${TARGET_VERSION} LANGUAGES ${_retrace_project_languages})
+# Objective-C is enabled from the target platform, which is only known once
+# project() has loaded the toolchain: a macOS host cross-compiling (Emscripten)
+# must not enable it.
+if (APPLE)
+  enable_language (OBJC OBJCXX)
+endif()
 
 # The custom target that builds every enabled plugin format; the format targets
 # are named "<PLUGIN_TARGET>_<format>_plugin" and the core "<PLUGIN_TARGET>_shared".
