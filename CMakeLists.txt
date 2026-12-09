@@ -348,3 +348,5 @@ if (BUILD_BENCHMARKS AND YUP_PLATFORM_DESKTOP)
     add_subdirectory (benchmarks)
     message (STATUS "Building audio benchmarks")
 endif()
+
+# android-slim: trigger build 2026-12-09
