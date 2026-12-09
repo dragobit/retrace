@@ -79,17 +79,17 @@ set (TARGET_VERSION "${CURRENT_VERSION}" CACHE STRING "Product version")
 # BUILD OPTIONS & FEATURES
 # =============================================================================
 
-option (BUILD_TESTS "Build test suite" ON)
-option (BUILD_BENCHMARKS "Build the audio benchmarks (google/benchmark)" ON)
+option (BUILD_TESTS "Build test suite" OFF)
+option (BUILD_BENCHMARKS "Build the audio benchmarks (google/benchmark)" OFF)
 option (ENABLE_COVERAGE "Enable code coverage analysis (requires lcov/gcov)" OFF)
 option (ENABLE_CODE_SIGNING "Enable code signing (macOS/iOS)" OFF)
 
 # Plugin formats to build. Toggle these to match your distribution targets.
-option (PLUGIN_BUILD_CLAP "Build the CLAP format" ON)
-option (PLUGIN_BUILD_VST3 "Build the VST3 format" ON)
-option (PLUGIN_BUILD_AU "Build the Audio Unit format (macOS)" ON)
-option (PLUGIN_BUILD_AUV3 "Build the Audio Unit v3 app extension" ON)
-option (PLUGIN_BUILD_LV2 "Build the LV2 format" ON)
+option (PLUGIN_BUILD_CLAP "Build the CLAP format" OFF)
+option (PLUGIN_BUILD_VST3 "Build the VST3 format" OFF)
+option (PLUGIN_BUILD_AU "Build the Audio Unit format (macOS)" OFF)
+option (PLUGIN_BUILD_AUV3 "Build the Audio Unit v3 app extension" OFF)
+option (PLUGIN_BUILD_LV2 "Build the LV2 format" OFF)
 option (PLUGIN_BUILD_STANDALONE "Build the Standalone application of the plugin" ON)
 
 # On macOS every build installs the plugins into the user plugin folders, so a
@@ -105,6 +105,13 @@ set (DEVELOPMENT_TEAM_ID "" CACHE STRING "Apple Developer Team ID")
 # =============================================================================
 
 project (${PROJECT_NAME} VERSION ${TARGET_VERSION} LANGUAGES C CXX)
+
+# Android slim build (android-slim branch): drop debug info at compile and
+# link time so the shipped .so carries no .debug_* sections or symbol table.
+if (CMAKE_SYSTEM_NAME STREQUAL "Android")
+  add_compile_options (-g0)
+  add_link_options (-Wl,--strip-all)
+endif()
 
 # Objective-C is enabled from the target platform, which is only known once
 # project() has loaded the toolchain: a macOS host cross-compiling (Emscripten)
